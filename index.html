@@ -83,8 +83,7 @@
       <div class="check">
         <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
-      <div class="done-h">You&rsquo;re on the list.</div>
-      <p class="done-p">We&rsquo;ll email you when Favzo launches near you.</p>
+      <div class="done-h">You&rsquo;ve joined the waitlist.</div>
       <button class="btn" id="done-btn">Done</button>
     </div>
   </div>
@@ -139,7 +138,7 @@
     input.setAttribute("autocomplete", s.ac);
     input.setAttribute("autocapitalize", s.cap);
     input.value = values[s.key] || "";
-    next.textContent = (step === 3) ? "Join the waitlist" : "Continue";
+    next.textContent = (step === 3) ? "Submit" : "Continue";
     back.style.display = (step > 0) ? "block" : "none";
     hideErr();
     setTimeout(function(){ try{ input.focus(); }catch(e){} }, 50);
