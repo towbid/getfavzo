@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Favzo — We go get it.</title>
+<meta name="description" content="Favzo is launching soon. Join the waitlist.">
+<style>
+  :root{
+    --blue:#35D1FE; --light:#68DDFE; --ink:#06283D; --muted:#5B7A89;
+    --grad:linear-gradient(135deg,#35d1fe 0%,#49d7e0 26%,#5adbc4 48%,#7ce893 74%,#b6f743 100%);
+    --card:#FFFFFF; --line:#E3EEF3; --field:#F4F9FB;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:#FFFFFF;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;
+    padding:28px 20px 40px;min-height:100dvh;
+  }
+  .wrap{width:100%;max-width:430px;display:flex;flex-direction:column;align-items:center}
+  .tile{
+    width:76px;height:76px;border-radius:20px;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 28px rgba(53,209,254,.35);margin-top:10px;
+  }
+  .tile span{color:#fff;font-weight:800;font-size:30px;letter-spacing:.5px}
+  .wordmark{margin-top:16px;font-size:27px;font-weight:800;letter-spacing:.2px}
+  .tagline{margin-top:2px;font-size:15px;color:var(--muted);font-weight:600}
+  h1{margin-top:36px;font-size:32px;line-height:1.15;font-weight:800;text-align:center}
+  .sub{margin-top:10px;font-size:16px;line-height:1.45;color:var(--muted);text-align:center;max-width:340px}
+  .card{
+    margin-top:26px;width:100%;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:22px 20px 20px;box-shadow:0 8px 30px rgba(6,40,61,.06);
+  }
+  label.flabel{display:block;margin-top:16px;font-size:13px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--muted)}
+  label.flabel:first-child{margin-top:0}
+  .field{
+    margin-top:7px;width:100%;background:var(--field);border:1.5px solid var(--line);
+    border-radius:14px;padding:14px 15px;font-size:17px;color:var(--ink);outline:none;
+    font-family:inherit;
+  }
+  .field:focus{border-color:var(--blue);background:#fff}
+  .doors{display:flex;gap:10px;margin-top:8px}
+  .door{
+    flex:1;border:1.5px solid var(--line);background:var(--field);border-radius:16px;
+    padding:14px 4px 11px;cursor:pointer;text-align:center;color:var(--ink);
+  }
+  .door svg{width:30px;height:30px;display:block;margin:0 auto}
+  .door .dl{display:block;margin-top:7px;font-size:14px;font-weight:700}
+  .door .dd{display:block;margin-top:3px;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.25}
+  .door[aria-checked="true"]{border-color:var(--blue);background:#EAF8FE;box-shadow:0 0 0 1.5px var(--blue) inset}
+  .err{display:none;margin-top:12px;font-size:14.5px;font-weight:600;color:#C62F3B}
+  .btn{
+    margin-top:20px;width:100%;border:none;cursor:pointer;border-radius:14px;
+    padding:16px;font-size:17px;font-weight:800;color:#03222e;background:var(--grad);
+  }
+  .btn[disabled]{opacity:.55;cursor:default}
+  .check{
+    width:64px;height:64px;border-radius:50%;background:var(--grad);
+    display:flex;align-items:center;justify-content:center;margin:6px auto 0;
+  }
+  .check svg{width:30px;height:30px}
+  .done-h{margin-top:16px;font-size:23px;font-weight:800;text-align:center}
+  .done-p{margin-top:8px;font-size:16px;color:var(--muted);text-align:center;line-height:1.45}
+  .foot{margin-top:auto;padding-top:36px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="tile"><span>F</span></div>
+  <div class="wordmark">Favzo</div>
+  <div class="tagline">We go get it.</div>
+
+  <h1>Launching soon</h1>
+  <p class="sub">Join the waitlist — the areas with the most people waiting launch next.</p>
+
+  <div class="card">
+    <form id="join-form" novalidate>
+      <label class="flabel" for="f-name">Name</label>
+      <input class="field" id="f-name" type="text" autocomplete="name" autocapitalize="words">
+
+      <label class="flabel" for="f-bday">Birthday</label>
+      <input class="field" id="f-bday" type="date" autocomplete="bday">
+
+      <label class="flabel" for="f-phone">Phone number</label>
+      <input class="field" id="f-phone" type="tel" autocomplete="tel">
+
+      <label class="flabel" for="f-email">Email</label>
+      <input class="field" id="f-email" type="email" autocomplete="email" autocapitalize="none">
+
+      <label class="flabel" for="f-zip">Zipcode</label>
+      <input class="field" id="f-zip" type="text" autocomplete="postal-code" inputmode="numeric">
+
+      <label class="flabel">I&rsquo;m signing up as a</label>
+      <div class="doors" role="radiogroup" id="doors">
+        <div class="door" role="radio" aria-checked="false" tabindex="0" data-type="sender">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#35D1FE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 8.5a2 2 0 0 1-2 1.5h-9.7a2 2 0 0 1-2-1.6L4 3H2"/><circle cx="9" cy="21" r="1.4"/><circle cx="17" cy="21" r="1.4"/></svg>
+          <span class="dl">Sender</span>
+          <span class="dd">Send items &amp; post jobs</span>
+        </div>
+        <div class="door" role="radio" aria-checked="false" tabindex="0" data-type="driver">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#35D1FE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M3.5 10h5.5M15 10h5.5M12 15v5.5"/></svg>
+          <span class="dl">Driver</span>
+          <span class="dd">Pick up, deliver, get paid</span>
+        </div>
+        <div class="door" role="radio" aria-checked="false" tabindex="0" data-type="business">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#35D1FE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7l1.2-4h13.6L20 7M4 7h16M4 7v13h16V7"/><path d="M9.5 20v-6h5v6"/></svg>
+          <span class="dl">Business</span>
+          <span class="dd">Sell &amp; send out orders</span>
+        </div>
+      </div>
+
+      <div class="err" id="err"></div>
+      <button class="btn" id="join" type="submit">Submit</button>
+    </form>
+
+    <div id="done-view" style="display:none">
+      <div class="check">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12.5l5 5L20 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="done-h">You&rsquo;ve joined the waitlist.</div>
+      <button class="btn" id="done-btn" type="button">Done</button>
+    </div>
+  </div>
+
+  <div class="foot">Favzo — We go get it.</div>
+</div>
+
+<script>
+(function(){
+  var SUPABASE_URL = "https://ibmphdpcozxwoycmfsye.supabase.co";
+  var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlibXBoZHBjb3p4d295Y21mc3llIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQxODc4NzEsImV4cCI6MjEwOTc2Mzg3MX0.ocAH5yAp37fK8QFwCUHlDfpwlHPmbVF-WEP1rTAAYbc";
+  var form = document.getElementById("join-form"),
+      err = document.getElementById("err"),
+      joinBtn = document.getElementById("join"),
+      doneView = document.getElementById("done-view"),
+      doneBtn = document.getElementById("done-btn"),
+      nameEl = document.getElementById("f-name"),
+      bdayEl = document.getElementById("f-bday"),
+      phoneEl = document.getElementById("f-phone"),
+      emailEl = document.getElementById("f-email"),
+      zipEl = document.getElementById("f-zip"),
+      doors = document.querySelectorAll(".door"),
+      signupType = "",
+      sending = false;
+
+  function showErr(m){ err.textContent = m; err.style.display = "block"; }
+  function hideErr(){ err.style.display = "none"; err.textContent = ""; }
+
+  doors.forEach(function(d){
+    function pick(){
+      doors.forEach(function(x){ x.setAttribute("aria-checked","false"); });
+      d.setAttribute("aria-checked","true");
+      signupType = d.getAttribute("data-type");
+      hideErr();
+    }
+    d.addEventListener("click", pick);
+    d.addEventListener("keydown", function(e){ if (e.key === " " || e.key === "Enter"){ e.preventDefault(); pick(); } });
+  });
+
+  function validate(){
+    if (!nameEl.value.trim()) return "Enter your name.";
+    if (!bdayEl.value) return "Enter a valid birthday.";
+    if (!phoneEl.value.trim()) return "Enter your phone number.";
+    var d = phoneEl.value.replace(/\D/g,"");
+    if (d.length < 10 || d.length > 15) return "Enter a valid phone number.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailEl.value.trim())) return "Enter a valid email address.";
+    if (!/^\d{5}(-\d{4})?$/.test(zipEl.value.trim())) return "Enter a valid ZIP code.";
+    if (!signupType) return "Pick Sender, Driver, or Business.";
+    return null;
+  }
+
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (sending) return;
+    var problem = validate();
+    if (problem){ showErr(problem); return; }
+    hideErr();
+    sending = true;
+    joinBtn.disabled = true;
+    joinBtn.textContent = "Joining\u2026";
+    fetch(SUPABASE_URL + "/rest/v1/rpc/join_launch_waitlist", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": ANON_KEY,
+        "Authorization": "Bearer " + ANON_KEY
+      },
+      body: JSON.stringify({
+        p_email: emailEl.value.trim(),
+        p_name: nameEl.value.trim(),
+        p_phone: phoneEl.value.trim(),
+        p_zip: zipEl.value.trim(),
+        p_birthday: bdayEl.value,
+        p_signup_type: signupType
+      })
+    }).then(function(res){
+      return res.text().then(function(text){
+        sending = false; joinBtn.disabled = false; joinBtn.textContent = "Submit";
+        if (res.ok){
+          form.style.display = "none";
+          doneView.style.display = "block";
+          return;
+        }
+        var msg = "";
+        try { var j = JSON.parse(text); msg = j.message || j.details || ""; } catch(e2){}
+        showErr(msg || "Something went wrong — check your connection and try again.");
+      });
+    }).catch(function(){
+      sending = false; joinBtn.disabled = false; joinBtn.textContent = "Submit";
+      showErr("Something went wrong — check your connection and try again.");
+    });
+  });
+
+  [nameEl, bdayEl, phoneEl, emailEl, zipEl].forEach(function(el){
+    el.addEventListener("input", hideErr);
+  });
+
+  doneBtn.addEventListener("click", function(){
+    form.reset();
+    signupType = "";
+    doors.forEach(function(x){ x.setAttribute("aria-checked","false"); });
+    doneView.style.display = "none";
+    form.style.display = "block";
+  });
+})();
+</script>
+</body>
+</html>
